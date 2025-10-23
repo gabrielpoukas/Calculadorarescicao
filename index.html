@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Rescisão (Mobile First)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Calculadora Rápida de Rescisão</h1>
+        <p>Preencha os dados abaixo para um cálculo simplificado de verbas.</p>
+    </header>
+
+    <main>
+        <form id="form-rescisao">
+            
+            <div class="input-group">
+                <label for="motivo">Motivo da Rescisão:</label>
+                <select id="motivo" required>
+                    <option value="pedido-demissao">Pedido de Demissão</option>
+                    <option value="sem-justa-causa">Dispensa sem Justa Causa</option>
+                    <option value="acordo">Rescisão por Acordo</option>
+                    <option value="justa-causa">Dispensa com Justa Causa</option>
+                </select>
+            </div>
+            
+            <div class="input-group" id="grupo-aviso-previo" style="display:none;">
+                <label for="aviso-previo">Aviso Prévio:</label>
+                <select id="aviso-previo">
+                    <option value="indenizado">Indenizado (pago pela empresa)</option>
+                    <option value="trabalhado">Trabalhado (cumprido)</option>
+                </select>
+            </div>
+            
+            <div class="input-group" id="grupo-ferias-vencidas" style="display:none;">
+                <label for="ferias-vencidas">Possui Férias Vencidas (Período aquisitivo completo não gozado)?</label>
+                <select id="ferias-vencidas">
+                    <option value="nao">Não</option>
+                    <option value="sim">Sim</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="salario">Salário Bruto Mensal (R$):</label>
+                <input type="number" id="salario" placeholder="Ex: 2500.00" required step="0.01">
+            </div>
+
+            <div class="input-group">
+                <label for="data-admissao">Data de Admissão:</label>
+                <input type="date" id="data-admissao" required>
+            </div>
+
+            <div class="input-group">
+                <label for="data-saida">Data de Saída:</label>
+                <input type="date" id="data-saida" required>
+            </div>
+
+            <div class="input-group">
+                <label for="dias-trabalhados-mes">Dias trabalhados no mês da saída:</label>
+                <input type="number" id="dias-trabalhados-mes" placeholder="Ex: 15" required min="1" max="31">
+            </div>
+
+            <button type="submit" id="calcular-btn">Calcular Verbas</button>
+        </form>
+
+        <section id="resultado">
+            <h2>Resultado do Cálculo</h2>
+            <div id="detalhes-rescisao">
+                <p>O resultado detalhado aparecerá aqui.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Atenção: Este é um cálculo simulado para fins de trabalho. Para valores oficiais, consulte o RH da empresa ou um Contador.</p>
+        <p class="desenvolvedor">
+            Feito por 
+            <a href="https://www.linkedin.com/in/gabriel-alexandre-marques-cardoso-0041101ab/" target="_blank">Gabriel Cardoso (LinkedIn)</a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

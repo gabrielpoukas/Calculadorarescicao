@@ -1,0 +1,221 @@
+/* 1. CONFIGURAÇÃO INICIAL E TIPOGRAFIA */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Paleta de Cores */
+    --cor-primaria: #007bff; /* Azul vibrante para destaque */
+    --cor-secundaria: #28a745; /* Verde para sucesso/botão de cálculo */
+    /* --cor-fundo-overlay: rgba(248, 249, 250, 0.85); */ /* Antigo overlay claro */
+    --cor-fundo-overlay-escuro: rgba(0, 0, 0, 0.65); /* NOVO: Overlay escuro para destacar a imagem */
+    --cor-card: #ffffff; /* Fundo dos cards/formulário */
+    --cor-texto-principal: #343a40; 
+    --cor-texto-secundario: #6c757d;
+    --sombra-leve: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url('./imagensprojeto/direito.jpg'); /* << Mantenha o caminho da sua imagem */
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center center;
+
+    padding: 10px;
+    min-height: 100vh;
+    position: relative;
+    /* NOVO: A cor de fundo para o body (visível se a imagem não carregar ou em mobile para evitar flash de branco) */
+    background-color: #333; 
+}
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-fundo-overlay-escuro); 
+    z-index: -1;
+}
+
+header {
+    background: linear-gradient(135deg, var(--cor-primaria), #0056b3);
+    color: var(--cor-card); /* Mantém branco */
+    padding: 30px 15px;
+    text-align: center;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-leve);
+}
+
+header h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 0.9em;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+main {
+    padding: 10px;
+}
+
+#form-rescisao {
+    background-color: var(--cor-card); 
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--sombra-leve);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95em;
+    color: var(--cor-texto-principal);
+}
+
+input[type="number"], 
+input[type="date"], 
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--cor-secundaria);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    letter-spacing: 0.5px;
+}
+
+button:hover {
+    background-color: #1e7e34;
+    transform: translateY(-1px);
+}
+#resultado {
+    margin-top: 35px;
+    padding: 25px;
+    background-color: var(--cor-card);
+    border-radius: 8px;
+    box-shadow: var(--sombra-leve);
+    border-left: 5px solid var(--cor-primaria);
+}
+
+#resultado h2 {
+    color: var(--cor-primaria);
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    font-size: 1.4em;
+    font-weight: 600;
+}
+
+#detalhes-rescisao p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    border-bottom: 1px dotted #f1f1f1;
+    padding-bottom: 5px;
+}
+
+.provento {
+    color: var(--cor-secundaria);
+    font-weight: 600;
+}
+
+.desconto {
+    color: #dc3545;
+}
+
+.total {
+    font-size: 1.3em;
+    font-weight: 700;
+    border-top: 2px solid var(--cor-primaria);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 40px;
+    border-top: 1px solid #e9ecef;
+    font-size: 0.8em;
+    color: rgba(255, 255, 255, 0.7); 
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 8px; 
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+.desenvolvedor {
+    margin-top: 10px;
+}
+
+.desenvolvedor a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.desenvolvedor a:hover {
+    color: #4da6ff; 
+    text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+    body {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    header h1 {
+        font-size: 2.5em;
+    }
+
+    #form-rescisao {
+        padding: 40px;
+    }
+    
+    button {
+        width: 40%;
+        margin: 0 auto;
+        display: block;
+    }
+    
+    #resultado {
+        padding: 40px;
+    }
+}
